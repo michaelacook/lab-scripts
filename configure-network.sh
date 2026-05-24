@@ -19,7 +19,7 @@ network:
     ens18:
       dhcp4: no
       addresses:
-        - ${ip}/24
+        - ${ip}
       routes:
         - to: default
           via: 192.168.127.1
@@ -28,6 +28,7 @@ network:
         addresses: [192.168.127.8, 192.168.127.1, 1.1.1.1]
 EOF
 
+sudo chmod g-r,o-r /etc/netplan/99_config.yaml
 sudo netplan apply
 
 # Create ssh host keys and restart ssh service
