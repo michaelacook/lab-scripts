@@ -36,8 +36,10 @@ sudo ssh-keygen -A
 sudo systemctl restart ssh
 
 # Display new configurations & ssh status
-exec bash
 ip -c a s ens18 | grep inet | grep -v inet6
 echo -e
 echo "SSH status:"
 sudo systemctl status ssh | grep Active
+
+# Create new shell instance so new hostname is visible in prompt
+exec bash
