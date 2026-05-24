@@ -8,8 +8,12 @@ read -p "Enter static IP: " ip
 # Set hostname
 sudo hostnamectl hostname $hostname
 
-# Remove default netplan config and set static IP
-sudo rm /etc/netplan/00-installer-config.yaml
+# Remove default netplan config if exists and set static IP
+DEFAULT_NETPLAN="/etc/netplan/00-installer-config.yaml"
+
+if [ -f "$DEFAULT_NETPLAN" ]; then
+    sudo rm $DEFAULT_NETPLAN
+fi
 
 sudo tee /etc/netplan/99_config.yaml > /dev/null << EOF
 network:
